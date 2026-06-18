@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- SEO Meta Tags -->
+    <title>Cidade Sustentável - Plataforma de Mobilização e Desenvolvimento Urbano ODS 11</title>
+    <meta name="description" content="Junte-se à revolução verde urbana. Faça denúncias, visualize rotas sustentáveis e pontos de coleta no mapa interativo, calcule seu impacto de carbono e participe de eventos comunitários em prol da ODS 11.">
+    <meta name="keywords" content="ODS 11, cidade sustentavel, reciclagem, mobilidade, pegada de carbono, denuncias urbanas, sustentabilidade, meio ambiente">
+    <meta name="author" content="Cidade Sustentável">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cidade Sustentável - ODS 11">
+    <meta property="og:description" content="Incentivando cidadãos a transformarem o espaço urbano por meio de ações sustentáveis, denúncias e educação.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Leaflet.js (Map) CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Accessibility Skiplink -->
+    <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- Navigation Header -->
+    <header class="main-header">
+        <div class="header-container">
+            <a href="#" class="logo" id="header-logo">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-leaf"></i>
+                </div>
+                <span>Cidade<span>Sustentável</span></span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <ul>
+                    <li><a href="#inicio" class="nav-link active"><i class="fa-solid fa-house"></i> Início</a></li>
+                    <li><a href="#mapa" class="nav-link"><i class="fa-solid fa-map-location-dot"></i> Mapa</a></li>
+                    <li><a href="#denuncias" class="nav-link"><i class="fa-solid fa-circle-exclamation"></i> Denúncias</a></li>
+                    <li><a href="#educacao" class="nav-link"><i class="fa-solid fa-book-open"></i> Educação</a></li>
+                    <li><a href="#calculadora" class="nav-link"><i class="fa-solid fa-calculator"></i> Calculadora</a></li>
+                    <li><a href="#indicadores" class="nav-link"><i class="fa-solid fa-chart-line"></i> Indicadores</a></li>
+                    <li><a href="#eventos" class="nav-link"><i class="fa-solid fa-calendar-days"></i> Eventos</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-actions">
+                <!-- Theme Toggle -->
+                <button class="theme-toggle-btn" id="theme-toggle" aria-label="Alternar tema claro/escuro">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+
+                <!-- User Gamification Badge -->
+                <div class="user-badge" id="user-badge-trigger" aria-haspopup="true" aria-expanded="false" tabindex="0">
+                    <div class="user-avatar">
+                        <i class="fa-solid fa-user-astronaut"></i>
+                    </div>
+                    <div class="user-info-brief">
+                        <span class="username">Cidadão Eco</span>
+                        <div class="user-level-row">
+                            <span class="user-level-badge">Nível <span id="nav-level-val">1</span></span>
+                            <span class="user-pts"><span id="nav-pts-val">100</span> pts</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Dropdown Gamification Info -->
+                    <div class="gamification-dropdown" id="gamification-dropdown">
+                        <h3>Seu Desempenho Eco</h3>
+                        <div class="dropdown-progress-container">
+                            <div class="level-label">Progresso do Nível <span id="dd-level-val">1</span></div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="dd-progress-fill" style="width: 20%;"></div>
+                            </div>
+                            <div class="progress-txt"><span id="dd-exp-current">20</span> / 100 EXP</div>
+                        </div>
+                        <div class="dropdown-stats-row">
+                            <div class="stat-box">
+                                <span class="stat-val" id="stat-reports-count">0</span>
+                                <span class="stat-lbl">Denúncias</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-val" id="stat-actions-count">0</span>
+                                <span class="stat-lbl">Ações</span>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="recent-badges">
+                            <h4>Conquistas</h4>
+                            <div class="badges-row-mini" id="mini-badges-container">
+                                <!-- Dynamic badges -->
+                            </div>
+                        </div>
+                        <a href="#gamificacao" class="view-all-gamification-btn">Ver Perfil Completo</a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Toggle -->
+                <button class="mobile-menu-toggle" id="mobile-toggle" aria-label="Abrir menu de navegação">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main id="main-content">
+        
+        <!-- SECTION 1: HERO / INÍCIO (ODS 11 PRESENTATION) -->
+        <section id="inicio" class="hero-section">
+            <div class="hero-bg-shapes">
+                <div class="shape circle-1"></div>
+                <div class="shape circle-2"></div>
+                <div class="shape dots-1"></div>
+            </div>
+            
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="ods-badge">
+                        <span class="ods-number">11</span>
+                        <span class="ods-title">Cidades e Comunidades Sustentáveis</span>
+                    </div>
+                    <h1>Torne nossa cidade mais inteligente e verde</h1>
+                    <p class="hero-lead">Contribua ativamente com a ODS 11 da ONU. Acompanhe a infraestrutura urbana, denuncie problemas locais, aprenda hábitos sustentáveis e ganhe pontos ajudando a comunidade.</p>
+                    
+                    <div class="hero-cta-buttons">
+                        <a href="#mapa" class="btn btn-primary"><i class="fa-solid fa-map-location-dot"></i> Explorar o Mapa</a>
+                        <a href="#denuncias" class="btn btn-outline"><i class="fa-solid fa-circle-exclamation"></i> Fazer uma Denúncia</a>
+                    </div>
+
+                    <div class="hero-metrics">
+                        <div class="metric-item">
+                            <h3 class="counter-num" id="counter-pts">450k+</h3>
+                            <p>Pontos Coletivos</p>
+                        </div>
+                        <div class="metric-item">
+                            <h3 class="counter-num" id="counter-reports">1,250</h3>
+                            <p>Problemas Resolvidos</p>
+                        </div>
+                        <div class="metric-item">
+                            <h3 class="counter-num" id="counter-co2">14.8t</h3>
+                            <p>CO₂ Evitado</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-illustration">
+                    <div class="card-hero-showcase glass">
+                        <div class="showcase-header">
+                            <div class="showcase-user">
+                                <div class="avatar-mini"><i class="fa-solid fa-seedling"></i></div>
+                                <div>
+                                    <div class="name">Ação Recente</div>
+                                    <div class="time">há 2 minutos</div>
+                                </div>
+                            </div>
+                            <span class="xp-badge">+50 EXP</span>
+                        </div>
+                        <p class="showcase-text"><strong>@CarlosSilva</strong> descartou 5kg de lixo eletrônico no Ponto de Coleta Seletiva do Centro.</p>
+                        <div class="showcase-footer">
+                            <span><i class="fa-solid fa-troféu"></i> Medalha Desbloqueada: <strong>Guardião Eletrônico</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="illustration-main">
+                        <svg viewBox="0 0 500 500" width="100%" height="100%" class="eco-svg">
+                            <!-- SVG elements for dynamic nature city -->
+                            <defs>
+                                <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#e3f2fd" />
+                                    <stop offset="100%" stop-color="#fff" />
+                                </linearGradient>
+                                <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#4caf50" />
+                                    <stop offset="100%" stop-color="#2e7d32" />
+                                </linearGradient>
+                                <linearGradient id="cityGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                                    <stop offset="0%" stop-color="#a5d6a7" />
+                                    <stop offset="100%" stop-color="#81c784" />
+                                </linearGradient>
+                            </defs>
+                            <circle cx="250" cy="250" r="230" fill="url(#skyGrad)" opacity="0.5" />
+                            
+                            <!-- Sun -->
+                            <circle cx="380" cy="120" r="40" fill="#ffb74d" opacity="0.8" />
+                            <circle cx="380" cy="120" r="30" fill="#ffa726" />
+                            
+                            <!-- Buildings behind -->
+                            <rect x="120" y="220" width="60" height="180" rx="5" fill="#cfd8dc" />
+                            <rect x="300" y="240" width="70" height="160" rx="5" fill="#eceff1" />
+                            
+                            <!-- Sustainable Buildings (Green roof/solar panel) -->
+                            <rect x="190" y="180" width="100" height="220" rx="8" fill="#90a4ae" />
+                            <!-- Solar Panels -->
+                            <rect x="200" y="165" width="35" height="15" rx="2" fill="#37474f" transform="rotate(-10 200 165)" />
+                            <rect x="245" y="165" width="35" height="15" rx="2" fill="#37474f" transform="rotate(-10 245 165)" />
+                            <!-- Green roof -->
+                            <path d="M 185 180 Q 240 160 295 180" fill="none" stroke="#2e7d32" stroke-width="12" stroke-linecap="round" />
+                            
+                            <!-- Wind Turbine -->
+                            <line x1="100" y1="400" x2="100" y2="280" stroke="#78909c" stroke-width="6" />
+                            <circle cx="100" cy="280" r="6" fill="#546e7a" />
+                            <!-- Turbine blades (animated with CSS later) -->
+                            <g class="wind-blades">
+                                <line x1="100" y1="280" x2="100" y2="230" stroke="#78909c" stroke-width="4" stroke-linecap="round" />
+                                <line x1="100" y1="280" x2="143" y2="305" stroke="#78909c" stroke-width="4" stroke-linecap="round" />
+                                <line x1="100" y1="280" x2="57" y2="305" stroke="#78909c" stroke-width="4" stroke-linecap="round" />
+                            </g>
+
+                            <!-- Another Wind Turbine -->
+                            <line x1="390" y1="400" x2="390" y2="300" stroke="#78909c" stroke-width="4" />
+                            <circle cx="390" cy="300" r="5" fill="#546e7a" />
+                            <g class="wind-blades" style="animation-delay: -1.5s;">
+                                <line x1="390" y1="300" x2="390" y2="255" stroke="#78909c" stroke-width="3" stroke-linecap="round" />
+                                <line x1="390" y1="300" x2="429" y2="322" stroke="#78909c" stroke-width="3" stroke-linecap="round" />
+                                <line x1="390" y1="300" x2="351" y2="322" stroke="#78909c" stroke-width="3" stroke-linecap="round" />
+                            </g>
+
+                            <!-- Ground/Hills -->
+                            <path d="M -50 400 Q 150 360 250 380 T 550 390 L 550 500 L -50 500 Z" fill="url(#cityGrad)" />
+                            <path d="M -50 420 Q 250 380 550 420 L 550 500 L -50 500 Z" fill="#4caf50" />
+
+                            <!-- Trees -->
+                            <g transform="translate(60,350)">
+                                <rect x="8" y="20" width="4" height="20" fill="#5d4037" />
+                                <circle cx="10" cy="15" r="15" fill="#2e7d32" />
+                            </g>
+                            <g transform="translate(280,360)">
+                                <rect x="8" y="20" width="4" height="20" fill="#5d4037" />
+                                <circle cx="10" cy="15" r="18" fill="#388e3c" />
+                            </g>
+                            <g transform="translate(320,365)">
+                                <rect x="6" y="15" width="3" height="15" fill="#5d4037" />
+                                <circle cx="8" cy="10" r="12" fill="#1b5e20" />
+                            </g>
+
+                            <!-- Bicycle Pathway & Cyclist -->
+                            <path d="M 0 450 L 500 450" stroke="#81c784" stroke-width="15" opacity="0.6" />
+                            <path d="M 0 450 L 500 450" stroke="#fff" stroke-dasharray="10 10" stroke-width="1" />
+                            
+                            <!-- Electric car / Bus -->
+                            <g class="moving-bus">
+                                <rect x="0" y="410" width="70" height="30" rx="6" fill="#00acc1" />
+                                <rect x="52" y="415" width="15" height="12" rx="2" fill="#e0f7fa" />
+                                <rect x="8" y="415" width="40" height="10" rx="1" fill="#e0f7fa" />
+                                <circle cx="18" cy="440" r="8" fill="#37474f" />
+                                <circle cx="18" cy="440" r="3" fill="#cfd8dc" />
+                                <circle cx="52" cy="440" r="8" fill="#37474f" />
+                                <circle cx="52" cy="440" r="3" fill="#cfd8dc" />
+                                <text x="14" y="423" font-family="sans-serif" font-size="8" fill="#fff" font-weight="bold">100% ELÉTRICO</text>
+                            </g>
+
+                            <!-- Center Eco Globe Leaf -->
+                            <path d="M 230 250 Q 250 200 270 250 T 230 250" fill="url(#leafGrad)" />
+                            <path d="M 250 210 L 250 250" stroke="#fff" stroke-width="2" stroke-linecap="round" />
+                            <path d="M 250 225 L 240 220" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
+                            <path d="M 250 235 L 260 230" stroke="#fff" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ODS 11 EXPLANATION DEEP DIVE -->
+        <section class="ods-explanation section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Compreendendo o Objetivo 11 da ONU</h2>
+                    <p class="section-subtitle">Tornar as cidades e os assentamentos humanos inclusivos, seguros, resilientes e sustentáveis.</p>
+                </div>
+                
+                <div class="ods-targets-grid">
+                    <div class="target-card">
+                        <div class="target-icon bg-red-soft"><i class="fa-solid fa-house-chimney"></i></div>
+                        <h3>Moradia Segura e Acessível</h3>
+                        <p>Garantir o acesso de todos a habitação segura, adequada e a serviços básicos, com a urbanização de favelas e habitações dignas.</p>
+                    </div>
+                    
+                    <div class="target-card">
+                        <div class="target-icon bg-green-soft"><i class="fa-solid fa-bus"></i></div>
+                        <h3>Transporte Sustentável</h3>
+                        <p>Proporcionar o acesso a sistemas de transporte seguros, acessíveis, sustentáveis e a preço acessível para todos, expandindo os transportes públicos.</p>
+                    </div>
+
+                    <div class="target-card">
+                        <div class="target-icon bg-blue-soft"><i class="fa-solid fa-mountain-city"></i></div>
+                        <h3>Urbanização Inclusiva</h3>
+                        <p>Aumentar a urbanização inclusiva e sustentável, e as capacidades para o planejamento e a gestão de assentamentos humanos participativos.</p>
+                    </div>
+
+                    <div class="target-card">
+                        <div class="target-icon bg-orange-soft"><i class="fa-solid fa-monument"></i></div>
+                        <h3>Patrimônio Cultural e Natural</h3>
+                        <p>Fortalecer esforços para proteger e salvaguardar o patrimônio cultural e natural do mundo contra a degradação urbana.</p>
+                    </div>
+
+                    <div class="target-card">
+                        <div class="target-icon bg-teal-soft"><i class="fa-solid fa-recycle"></i></div>
+                        <h3>Redução do Impacto Ambiental</h3>
+                        <p>Reduzir o impacto ambiental negativo per capita das cidades, inclusive prestando especial atenção à qualidade do ar e gestão de resíduos municipais.</p>
+                    </div>
+
+                    <div class="target-card">
+                        <div class="target-icon bg-purple-soft"><i class="fa-solid fa-tree"></i></div>
+                        <h3>Espaços Verdes e Públicos</h3>
+                        <p>Proporcionar o acesso universal a espaços verdes e públicos seguros, inclusivos, acessíveis e verdes, particularmente para mulheres e crianças, idosos e PCDs.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: INTERACTIVE MAP -->
+        <section id="mapa" class="map-section section-padding section-dark-bg">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Mapa Interativo Urbano</h2>
+                    <p class="section-subtitle">Filtre as camadas de sustentabilidade da cidade ou clique no mapa para cadastrar uma nova ocorrência/denúncia.</p>
+                </div>
+
+                <div class="map-layout">
+                    <!-- Sidebar Controls -->
+                    <aside class="map-sidebar card glass">
+                        <h3>Filtros de Visualização</h3>
+                        <p class="map-sidebar-hint">Marque as opções para ver a infraestrutura no mapa:</p>
+                        
+                        <div class="filter-group">
+                            <label class="filter-item">
+                                <input type="checkbox" id="chk-waste" checked>
+                                <span class="custom-chk bg-waste"></span>
+                                <i class="fa-solid fa-trash-can txt-waste"></i>
+                                <span>Coleta Seletiva (PEVs)</span>
+                            </label>
+                            
+                            <label class="filter-item">
+                                <input type="checkbox" id="chk-bike" checked>
+                                <span class="custom-chk bg-bike"></span>
+                                <i class="fa-solid fa-bicycle txt-bike"></i>
+                                <span>Ciclovias & Bicicletários</span>
+                            </label>
+
+                            <label class="filter-item">
+                                <input type="checkbox" id="chk-parks" checked>
+                                <span class="custom-chk bg-parks"></span>
+                                <i class="fa-solid fa-tree txt-parks"></i>
+                                <span>Parques e Áreas Verdes</span>
+                            </label>
+
+                            <label class="filter-item">
+                                <input type="checkbox" id="chk-charging" checked>
+                                <span class="custom-chk bg-charging"></span>
+                                <i class="fa-solid fa-bolt txt-charging"></i>
+                                <span>Postos de Recarga Elétrica</span>
+                            </label>
+
+                            <label class="filter-item">
+                                <input type="checkbox" id="chk-projects" checked>
+                                <span class="custom-chk bg-projects"></span>
+                                <i class="fa-solid fa-hands-holding-circle txt-projects"></i>
+                                <span>Projetos Comunitários</span>
+                            </label>
+
+                            <label class="filter-item">
+                                <input type="checkbox" id="chk-reports" checked>
+                                <span class="custom-chk bg-reports"></span>
+                                <i class="fa-solid fa-circle-exclamation txt-reports"></i>
+                                <span>Denúncias de Cidadãos</span>
+                            </label>
+                        </div>
+
+                        <hr class="map-divider">
+
+                        <!-- Mini instructions -->
+                        <div class="map-guide">
+                            <h4><i class="fa-solid fa-circle-info"></i> Como agir?</h4>
+                            <ol>
+                                <li>Encontrou um problema ou ponto de interesse não listado?</li>
+                                <li>Clique diretamente em qualquer ponto do mapa.</li>
+                                <li>Preencha as informações no formulário que se abrirá automaticamente.</li>
+                            </ol>
+                        </div>
+
+                        <button id="btn-recenter-map" class="btn btn-secondary btn-full"><i class="fa-solid fa-location-crosshairs"></i> Centralizar na Minha Cidade</button>
+                    </aside>
+
+                    <!-- Map Container -->
+                    <div class="map-wrapper card">
+                        <div id="map" class="main-leaflet-map">
+                            <!-- Leaflet injects the map here -->
+                            <div class="map-loading">
+                                <i class="fa-solid fa-circle-notch fa-spin"></i>
+                                <span>Carregando Mapa da Cidade...</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Mini Alert Overlay -->
+                        <div class="map-overlay-alert" id="map-click-tip">
+                            <i class="fa-solid fa-map-pin"></i> Clique no mapa para marcar uma denúncia ou sugestão.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: DENÚNCIAS E SUGESTÕES (REPORTS) -->
+        <section id="denuncias" class="denuncias-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Denúncias & Sugestões Urbanas</h2>
+                    <p class="section-subtitle">Exerça o seu papel de cidadão. Reporte descarte irregular, problemas de iluminação ou acessibilidade e acompanhe as providências.</p>
+                </div>
+
+                <div class="denuncias-grid">
+                    <!-- Form Card -->
+                    <div class="card form-card-container">
+                        <h3>Criar Novo Registro</h3>
+                        <form id="report-form" class="eco-form">
+                            <div class="form-group">
+                                <label for="report-title">Título do Registro *</label>
+                                <input type="text" id="report-title" placeholder="Ex: Descarte de entulho na calçada" required>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="report-category">Categoria *</label>
+                                    <select id="report-category" required>
+                                        <option value="" disabled selected>Selecione...</option>
+                                        <option value="descarte">Descarte irregular de lixo</option>
+                                        <option value="acessibilidade">Falta de acessibilidade</option>
+                                        <option value="iluminacao">Iluminação pública inadequada</option>
+                                        <option value="degradada">Área verde degradada</option>
+                                        <option value="sugestao">Sugestão de melhoria ecológica</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="report-urgency">Nível de Urgência *</label>
+                                    <select id="report-urgency" required>
+                                        <option value="baixo">Baixo (Planejamento)</option>
+                                        <option value="medio" selected>Médio (Alerta)</option>
+                                        <option value="alto">Alto (Risco/Urgente)</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="report-location">Localização / Endereço *</label>
+                                <div class="input-with-btn">
+                                    <input type="text" id="report-location" placeholder="Rua, Número, Bairro ou Coordenadas do mapa" required>
+                                    <button type="button" id="btn-use-map-location" class="btn btn-secondary" title="Usar clique recente no mapa">
+                                        <i class="fa-solid fa-map-pin"></i>
+                                    </button>
+                                </div>
+                                <span class="form-help">Nota: Você pode clicar diretamente no mapa na seção anterior para autocompletar as coordenadas exatas!</span>
+                            </div>
+
+                            <div class="form-row coords-preview-row" id="coords-row" style="display: none;">
+                                <div class="form-group">
+                                    <label>Latitude Selecionada</label>
+                                    <input type="text" id="report-lat" readonly class="readonly-input">
+                                </div>
+                                <div class="form-group">
+                                    <label>Longitude Selecionada</label>
+                                    <input type="text" id="report-lng" readonly class="readonly-input">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="report-description">Descrição Detalhada *</label>
+                                <textarea id="report-description" rows="4" placeholder="Descreva a situação atual, pontos de referência e o que precisa ser feito..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Evidência Visual (Imagem)</label>
+                                <div class="file-upload-wrapper">
+                                    <input type="file" id="report-file" accept="image/*" class="file-input-hidden">
+                                    <div class="file-upload-placeholder" id="file-placeholder">
+                                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                                        <span>Arraste uma foto ou clique aqui</span>
+                                        <span class="file-info-text">(Tamanho máx. 2MB)</span>
+                                    </div>
+                                    <div class="file-preview-container" id="file-preview-box" style="display:none;">
+                                        <img id="file-preview-img" src="" alt="Previsão da imagem">
+                                        <button type="button" id="btn-remove-file" class="btn btn-danger-mini"><i class="fa-solid fa-trash-can"></i> Remover</button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-paper-plane"></i> Enviar Denúncia (+40 EXP)</button>
+                        </form>
+                    </div>
+
+                    <!-- List of reports -->
+                    <div class="reports-list-container">
+                        <div class="reports-list-header">
+                            <h3>Registros Comunitários Recentes</h3>
+                            <div class="list-filters">
+                                <select id="list-filter-category" class="filter-select">
+                                    <option value="todos">Todas as categorias</option>
+                                    <option value="descarte">Lixo Irregular</option>
+                                    <option value="acessibilidade">Acessibilidade</option>
+                                    <option value="iluminacao">Iluminação</option>
+                                    <option value="degradada">Áreas Degradadas</option>
+                                    <option value="sugestao">Sugestões</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="reports-scroll" id="reports-cards-wrapper">
+                            <!-- Cards will be injected by JavaScript -->
+                            <div class="no-reports-msg">
+                                <i class="fa-solid fa-clipboard-question"></i>
+                                <p>Carregando registros...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: EDUCAÇÃO AMBIENTAL -->
+        <section id="educacao" class="educacao-section section-padding section-dark-bg">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Educação e Consciência Ambiental</h2>
+                    <p class="section-subtitle">Aprenda práticas simples para reduzir o lixo, otimizar sua locomoção e poupar recursos preciosos no seu dia a dia.</p>
+                </div>
+
+                <!-- Tabs Container -->
+                <div class="edu-tabs">
+                    <div class="tab-buttons">
+                        <button class="tab-btn active" data-tab="tab-reciclagem"><i class="fa-solid fa-recycle"></i> Reciclagem Inteligente</button>
+                        <button class="tab-btn" data-tab="tab-mobilidade"><i class="fa-solid fa-bicycle"></i> Mobilidade Urbana</button>
+                        <button class="tab-btn" data-tab="tab-recursos"><i class="fa-solid fa-faucet-drip"></i> Água & Energia</button>
+                        <button class="tab-btn" data-tab="tab-videos"><i class="fa-solid fa-circle-play"></i> Vídeos Educativos</button>
+                    </div>
+
+                    <div class="tab-content-wrapper">
+                        <!-- TAB 1: RECICLAGEM -->
+                        <div class="tab-pane active" id="tab-reciclagem">
+                            <div class="edu-pane-grid">
+                                <div class="edu-pane-text">
+                                    <h3>O Guia Definitivo da Coleta Seletiva</h3>
+                                    <p>A separação correta de resíduos evita a contaminação de materiais recicláveis e diminui o envio de materiais para aterros sanitários. Siga as cores padronizadas dos coletores para ajudar a cooperativa local:</p>
+                                    
+                                    <div class="bins-color-guide">
+                                        <div class="bin-color-item">
+                                            <div class="bin-color bg-blue-bin">Azul</div>
+                                            <div class="bin-desc"><strong>Papel e Papelão:</strong> Jornais, caixas, folhas limpas, embalagens cartonadas.</div>
+                                        </div>
+                                        <div class="bin-color-item">
+                                            <div class="bin-color bg-red-bin">Vermelho</div>
+                                            <div class="bin-desc"><strong>Plásticos:</strong> Garrafas PET, potes, sacolas, embalagens plásticas diversas.</div>
+                                        </div>
+                                        <div class="bin-color-item">
+                                            <div class="bin-color bg-green-bin">Verde</div>
+                                            <div class="bin-desc"><strong>Vidros:</strong> Garrafas, copos, potes de conserva (limpos e secos).</div>
+                                        </div>
+                                        <div class="bin-color-item">
+                                            <div class="bin-color bg-yellow-bin">Amarelo</div>
+                                            <div class="bin-desc"><strong>Metais:</strong> Latas de alumínio, tampas de garrafa, pregos, fios.</div>
+                                        </div>
+                                        <div class="bin-color-item">
+                                            <div class="bin-color bg-brown-bin">Marrom</div>
+                                            <div class="bin-desc"><strong>Orgânicos:</strong> Restos de comida, cascas de frutas, podas e folhas.</div>
+                                        </div>
+                                    </div>
+                                    <div class="eco-tip">
+                                        <i class="fa-solid fa-lightbulb"></i>
+                                        <span><strong>Dica de Ouro:</strong> Lave rapidamente as embalagens de plástico e vidro para retirar resíduos orgânicos antes do descarte. Isso evita o mau cheiro e a proliferação de vetores nas cooperativas!</span>
+                                    </div>
+                                </div>
+                                <div class="edu-pane-media">
+                                    <div class="interactive-infographic card">
+                                        <h4>Fluxo da Reciclagem na Prática</h4>
+                                        <div class="flow-steps">
+                                            <div class="flow-step">
+                                                <div class="step-num">1</div>
+                                                <h5>Consumo Consciente</h5>
+                                                <p>Reduza na origem e prefira embalagens duráveis ou retornáveis.</p>
+                                            </div>
+                                            <div class="flow-step">
+                                                <div class="step-num">2</div>
+                                                <h5>Higienização e Separação</h5>
+                                                <p>Remova resíduos de comida e organize por tipo de material.</p>
+                                            </div>
+                                            <div class="flow-step">
+                                                <div class="step-num">3</div>
+                                                <h5>Descarte Correto</h5>
+                                                <p>Leve ao Ponto de Coleta Seletiva (PEV) mais próximo listado em nosso mapa.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 2: MOBILIDADE -->
+                        <div class="tab-pane" id="tab-mobilidade">
+                            <div class="edu-pane-grid">
+                                <div class="edu-pane-text">
+                                    <h3>Pedalando por um Futuro Melhor</h3>
+                                    <p>O transporte automotivo movido a combustíveis fósseis é o maior emissor de gases de efeito estufa nas áreas urbanas. Substituir pequenos trajetos de carro por caminhada ou bicicleta gera grandes benefícios pessoais e coletivos:</p>
+                                    
+                                    <ul class="benefit-list">
+                                        <li><i class="fa-solid fa-circle-check"></i> <strong>Zero Emissão:</strong> Bicicletas não emitem CO₂ nem poluentes atmosféricos.</li>
+                                        <li><i class="fa-solid fa-circle-check"></i> <strong>Eficiência de Espaço:</strong> Uma vaga de estacionamento de carro comporta até 10 bicicletas.</li>
+                                        <li><i class="fa-solid fa-circle-check"></i> <strong>Saúde Cardiorrespiratória:</strong> Pedalar 30 minutos diários reduz o risco de doenças cardíacas em até 50%.</li>
+                                        <li><i class="fa-solid fa-circle-check"></i> <strong>Integração Intermodal:</strong> Combine a bicicleta com o metrô ou ônibus para cobrir longas distâncias urbanas de forma verde.</li>
+                                    </ul>
+                                </div>
+                                <div class="edu-pane-media">
+                                    <div class="infographic-stats-card card">
+                                        <h4>Comparativo de Emissão de CO₂</h4>
+                                        <p class="stats-card-sub">Emissões médias por passageiro/quilômetro rodado:</p>
+                                        
+                                        <div class="emission-bar-container">
+                                            <div class="emission-bar-info">
+                                                <span>Carro Convencional (Gasolina)</span>
+                                                <strong>180g / km</strong>
+                                            </div>
+                                            <div class="emission-bar-bg"><div class="emission-bar-fill red-bar" style="width: 100%;"></div></div>
+                                        </div>
+
+                                        <div class="emission-bar-container">
+                                            <div class="emission-bar-info">
+                                                <span>Ônibus Urbano Híbrido</span>
+                                                <strong>68g / km</strong>
+                                            </div>
+                                            <div class="emission-bar-bg"><div class="emission-bar-fill orange-bar" style="width: 38%;"></div></div>
+                                        </div>
+
+                                        <div class="emission-bar-container">
+                                            <div class="emission-bar-info">
+                                                <span>Carro Elétrico (Matriz BR)</span>
+                                                <strong>25g / km</strong>
+                                            </div>
+                                            <div class="emission-bar-bg"><div class="emission-bar-fill teal-bar" style="width: 14%;"></div></div>
+                                        </div>
+
+                                        <div class="emission-bar-container">
+                                            <div class="emission-bar-info">
+                                                <span>Bicicleta / Patinete Elétrico</span>
+                                                <strong>0g / km</strong>
+                                            </div>
+                                            <div class="emission-bar-bg"><div class="emission-bar-fill green-bar" style="width: 2%;"></div></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 3: RECURSOS -->
+                        <div class="tab-pane" id="tab-recursos">
+                            <div class="edu-pane-grid">
+                                <div class="edu-pane-text">
+                                    <h3>Consumo Eficiente de Água e Energia</h3>
+                                    <p>Cidades resilientes utilizam seus recursos com máxima inteligência. Pequenas mudanças de atitude dentro de casa podem diminuir expressivamente as contas de luz e água, além de proteger os reservatórios e florestas:</p>
+                                    
+                                    <div class="resource-tips">
+                                        <div class="tip-card-mini">
+                                            <i class="fa-solid fa-droplet icon-blue"></i>
+                                            <div>
+                                                <h5>Redução de Banho</h5>
+                                                <p>Reduzir o banho de 12 para 5 minutos economiza cerca de 90 litros de água tratada.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="tip-card-mini">
+                                            <i class="fa-solid fa-plug icon-yellow"></i>
+                                            <div>
+                                                <h5>Consumo Fantasma (Standby)</h5>
+                                                <p>Aparelhos na tomada sem uso representam até 12% da conta de luz mensal. Use réguas com chave liga/desliga.</p>
+                                            </div>
+                                        </div>
+
+                                        <div class="tip-card-mini">
+                                            <i class="fa-solid fa-sun icon-orange"></i>
+                                            <div>
+                                                <h5>Iluminação Natural e LED</h5>
+                                                <p>Lâmpadas de LED duram 25 vezes mais e consomem até 80% menos energia que as incandescentes.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="edu-pane-media">
+                                    <div class="card bg-green-gradient text-white">
+                                        <h4>Eco-Desafio do Dia</h4>
+                                        <p>Conclua a tarefa de hoje para acumular pontos de cidadania:</p>
+                                        <div class="eco-task-box">
+                                            <h5><i class="fa-solid fa-star text-yellow"></i> Desligar Tomadas Inativas</h5>
+                                            <p>Retire da tomada carregadores de celular, cafeteiras e micro-ondas que não estiver usando hoje.</p>
+                                            <button id="btn-complete-daily" class="btn btn-white btn-sm">Marcar como Concluído (+25 EXP)</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- TAB 4: VÍDEOS -->
+                        <div class="tab-pane" id="tab-videos">
+                            <div class="videos-grid">
+                                <!-- Video 1 -->
+                                <div class="video-card card">
+                                    <div class="video-thumbnail">
+                                        <img src="https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=400&q=80" alt="Cidade Ecológica do Futuro">
+                                        <button class="btn-play-video" data-video-title="Como planejar uma Cidade do Futuro?" data-video-url="https://www.youtube.com/embed/3aG2q552f4Y"><i class="fa-solid fa-play"></i></button>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Como planejar uma Cidade do Futuro?</h4>
+                                        <p>Descubra os conceitos de ecodesign urbano, florestas verticais e drenagem sustentável contra enchentes.</p>
+                                        <span class="video-duration"><i class="fa-regular fa-clock"></i> 8:45 min</span>
+                                    </div>
+                                </div>
+
+                                <!-- Video 2 -->
+                                <div class="video-card card">
+                                    <div class="video-thumbnail">
+                                        <img src="https://images.unsplash.com/photo-1532996127006-03c6270630b9?auto=format&fit=crop&w=400&q=80" alt="Reciclagem e triagem de materiais">
+                                        <button class="btn-play-video" data-video-title="O Ciclo Invisível da Reciclagem" data-video-url="https://www.youtube.com/embed/KjLwYdsk9u0"><i class="fa-solid fa-play"></i></button>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>O Ciclo Invisível da Reciclagem</h4>
+                                        <p>Entenda o trajeto do lixo reciclável da sua casa até o processamento em novas matérias-primas.</p>
+                                        <span class="video-duration"><i class="fa-regular fa-clock"></i> 6:12 min</span>
+                                    </div>
+                                </div>
+
+                                <!-- Video 3 -->
+                                <div class="video-card card">
+                                    <div class="video-thumbnail">
+                                        <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=400&q=80" alt="Infraestrutura cicloviária em Copenhague">
+                                        <button class="btn-play-video" data-video-title="Mobilidade Ativa e Qualidade de Vida" data-video-url="https://www.youtube.com/embed/5F_Bv8KkZ0Q"><i class="fa-solid fa-play"></i></button>
+                                    </div>
+                                    <div class="video-info">
+                                        <h4>Mobilidade Ativa e Qualidade de Vida</h4>
+                                        <p>Assista aos exemplos mundiais de cidades que deram preferência a pedestres e ciclistas e reduziram mortes no trânsito.</p>
+                                        <span class="video-duration"><i class="fa-regular fa-clock"></i> 11:20 min</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIDEO MODAL LIGHTBOX -->
+        <div class="video-modal" id="video-lightbox">
+            <div class="video-modal-content">
+                <button class="video-modal-close" id="btn-close-video"><i class="fa-solid fa-xmark"></i></button>
+                <h3 id="lightbox-video-title">Vídeo Educativo</h3>
+                <div class="video-iframe-wrapper">
+                    <!-- Standard video placeholder structure with an interactive playback player to simulate video watch and get points -->
+                    <div class="simulated-player" id="simulated-player">
+                        <div class="player-overlay" id="player-overlay">
+                            <i class="fa-solid fa-play player-play-icon"></i>
+                            <p>Clique para reproduzir e aprender (+30 EXP)</p>
+                        </div>
+                        <div class="player-video-running" id="player-video-running" style="display:none;">
+                            <div class="sim-screen">
+                                <i class="fa-solid fa-clapperboard fa-beat"></i>
+                                <span>Assistindo: <strong id="sim-video-title-lbl">Vídeo</strong></span>
+                                <div class="sim-progress-bar">
+                                    <div class="sim-progress-fill" id="sim-progress-fill"></div>
+                                </div>
+                            </div>
+                            <div class="sim-controls">
+                                <span class="time-lbl" id="sim-time-lbl">00:00 / 00:10</span>
+                                <button class="btn btn-secondary btn-sm" id="btn-skip-video">Acelerar Vídeo</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 5: CALCULADORA DE IMPACTO -->
+        <section id="calculadora" class="calculadora-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Calculadora de Impacto Ambiental</h2>
+                    <p class="section-subtitle">Estime sua pegada de carbono mensal baseada nos seus hábitos de consumo e receba sugestões práticas de redução.</p>
+                </div>
+
+                <div class="calc-layout">
+                    <!-- Calculator Steps -->
+                    <div class="card calc-card">
+                        <div class="calc-stepper">
+                            <div class="step-indicator active" id="step-ind-1">1<span>Transporte</span></div>
+                            <div class="step-indicator" id="step-ind-2">2<span>Energia</span></div>
+                            <div class="step-indicator" id="step-ind-3">3<span>Alimentação</span></div>
+                            <div class="step-indicator" id="step-ind-4">4<span>Resíduos</span></div>
+                        </div>
+
+                        <div class="calc-steps-content">
+                            <!-- STEP 1: TRANSPORTE -->
+                            <div class="calc-step-pane active" id="calc-step-1">
+                                <h3>Como você se desloca no dia a dia?</h3>
+                                <p class="step-desc">Selecione o meio de transporte que você mais utiliza e informe a distância semanal aproximada.</p>
+                                
+                                <div class="form-group">
+                                    <label>Meio de Transporte Principal</label>
+                                    <div class="radio-cards-grid">
+                                        <label class="radio-card">
+                                            <input type="radio" name="calc-transport-type" value="car-gas" checked>
+                                            <div class="radio-card-content">
+                                                <i class="fa-solid fa-car"></i>
+                                                <span>Carro (Gasolina)</span>
+                                            </div>
+                                        </label>
+                                        <label class="radio-card">
+                                            <input type="radio" name="calc-transport-type" value="car-flex">
+                                            <div class="radio-card-content">
+                                                <i class="fa-solid fa-car-side"></i>
+                                                <span>Carro (Etanol/Flex)</span>
+                                            </div>
+                                        </label>
+                                        <label class="radio-card">
+                                            <input type="radio" name="calc-transport-type" value="bus">
+                                            <div class="radio-card-content">
+                                                <i class="fa-solid fa-bus"></i>
+                                                <span>Ônibus / Metrô</span>
+                                            </div>
+                                        </label>
+                                        <label class="radio-card">
+                                            <input type="radio" name="calc-transport-type" value="bike-walk">
+                                            <div class="radio-card-content">
+                                                <i class="fa-solid fa-bicycle"></i>
+                                                <span>Bicicleta ou A pé</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="calc-transport-dist">Distância total percorrida semanalmente (km)</label>
+                                    <div class="slider-container">
+                                        <input type="range" id="calc-transport-dist" min="0" max="500" value="50" step="5">
+                                        <div class="slider-value"><span id="val-transport-dist">50</span> km / semana</div>
+                                    </div>
+                                </div>
+
+                                <div class="calc-nav-buttons">
+                                    <span></span>
+                                    <button class="btn btn-primary btn-next-step" data-next="2">Próximo Passo <i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 2: ENERGIA -->
+                            <div class="calc-step-pane" id="calc-step-2">
+                                <h3>Qual é o perfil energético da sua residência?</h3>
+                                <p class="step-desc">Selecione a faixa aproximada do seu consumo de energia elétrica mensal e se possui fontes renováveis.</p>
+
+                                <div class="form-group">
+                                    <label for="calc-energy-bill">Consumo mensal de eletricidade (kWh)</label>
+                                    <div class="slider-container">
+                                        <input type="range" id="calc-energy-bill" min="0" max="800" value="150" step="10">
+                                        <div class="slider-value"><span id="val-energy-bill">150</span> kWh / mês</div>
+                                    </div>
+                                    <span class="form-help">Nota: Você pode encontrar este número na sua fatura mensal de luz elétrica.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label>Possui sistema de Energia Solar Fotovoltaica?</label>
+                                    <div class="toggle-switch-wrapper">
+                                        <span>Não</span>
+                                        <label class="switch">
+                                            <input type="checkbox" id="calc-energy-solar">
+                                            <span class="slider round"></span>
+                                        </label>
+                                        <span>Sim</span>
+                                    </div>
+                                </div>
+
+                                <div class="calc-nav-buttons">
+                                    <button class="btn btn-secondary btn-prev-step" data-prev="1"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                                    <button class="btn btn-primary btn-next-step" data-next="3">Próximo Passo <i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 3: ALIMENTAÇÃO -->
+                            <div class="calc-step-pane" id="calc-step-3">
+                                <h3>Como é a sua alimentação habitual?</h3>
+                                <p class="step-desc">A produção de alimentos de origem animal emite mais gases que os de origem vegetal. Indique seu padrão de consumo:</p>
+
+                                <div class="form-group">
+                                    <label>Frequência de consumo de carne vermelha</label>
+                                    <div class="radio-cards-grid text-sm">
+                                        <label class="radio-card">
+                                            <input type="radio" name="calc-food-type" value="heavy" checked>
+                                            <div class="radio-card-content">
+                                                <i class="fa-solid fa-drumstick-bite"></i>
+                                                <span>Diário</span>
+                                                <span class="subtext">Carne vermelha quase todos os dias</span>
+                                            </div>
+                                        </label>
+                                        <label class="radio-card">
+                                            <input type="radio" name="calc-food-type" value="moderate">
+                                            <div class="radio-card-content">
+                                                <i class="fa-solid fa-egg"></i>
+                                                <span>Moderado</span>
+                                                <span class="subtext">Carne vermelha 2-3 vezes por semana</span>
+                                            </div>
+                                        </label>
+                                        <label class="radio-card">
+                                            <input type="radio" name="calc-food-type" value="low">
+                                            <div class="radio-card-content">
+                                                <i class="fa-solid fa-fish"></i>
+                                                <span>Baixo</span>
+                                                <span class="subtext">Apenas frango/peixe, vegetais e ovos</span>
+                                            </div>
+                                        </label>
+                                        <label class="radio-card">
+                                            <input type="radio" name="calc-food-type" value="vegan">
+                                            <div class="radio-card-content">
+                                                <i class="fa-solid fa-carrot"></i>
+                                                <span>Vegano / Veggie</span>
+                                                <span class="subtext">Apenas vegetais, grãos e frutas</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <div class="calc-nav-buttons">
+                                    <button class="btn btn-secondary btn-prev-step" data-prev="2"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                                    <button class="btn btn-primary btn-next-step" data-next="4">Próximo Passo <i class="fa-solid fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+
+                            <!-- STEP 4: RESÍDUOS -->
+                            <div class="calc-step-pane" id="calc-step-4">
+                                <h3>Como você gerencia o lixo doméstico?</h3>
+                                <p class="step-desc">Selecione as opções que refletem suas rotinas de reciclagem e tratamento de resíduos orgânicos.</p>
+
+                                <div class="form-group checkbox-list-group">
+                                    <label class="checkbox-list-item">
+                                        <input type="checkbox" id="calc-waste-recycle">
+                                        <span class="checkbox-custom"></span>
+                                        <span>Eu separo o lixo reciclável (Papel, Vidro, Plástico e Metal) de forma regular.</span>
+                                    </label>
+
+                                    <label class="checkbox-list-item">
+                                        <input type="checkbox" id="calc-waste-compost">
+                                        <span class="checkbox-custom"></span>
+                                        <span>Eu pratico compostagem doméstica para restos de alimentos orgânicos.</span>
+                                    </label>
+
+                                    <label class="checkbox-list-item">
+                                        <input type="checkbox" id="calc-waste-electronic">
+                                        <span class="checkbox-custom"></span>
+                                        <span>Eu sempre descarto pilhas e eletrônicos nos pontos adequados de coleta.</span>
+                                    </label>
+                                </div>
+
+                                <div class="calc-nav-buttons">
+                                    <button class="btn btn-secondary btn-prev-step" data-prev="3"><i class="fa-solid fa-arrow-left"></i> Voltar</button>
+                                    <button class="btn btn-success" id="btn-calculate-footprint"><i class="fa-solid fa-square-poll-vertical"></i> Calcular Pegada de Carbono (+50 EXP)</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Calculator Results Pane -->
+                    <div class="card calc-result-card glass" id="calc-result-box">
+                        <h3>Sua Pegada de Carbono Estimada</h3>
+                        
+                        <div class="result-number-container">
+                            <div class="result-number" id="result-co2-val">3.8</div>
+                            <div class="result-unit">Toneladas de CO₂ eq / ano</div>
+                        </div>
+
+                        <!-- Footprint gauge comparison -->
+                        <div class="gauge-comparison">
+                            <div class="gauge-label-row">
+                                <span>Sua pegada</span>
+                                <span>Média Nacional (Brasil)</span>
+                            </div>
+                            <div class="gauge-bar-bg">
+                                <div class="gauge-bar-reference" style="left: 45%;" title="Média Nacional: 2.2 Toneladas"></div>
+                                <div class="gauge-bar-user" id="result-bar-fill" style="width: 78%;"></div>
+                            </div>
+                            <div class="gauge-status-lbl" id="result-status-txt">Sua pegada está acima da média nacional!</div>
+                        </div>
+
+                        <div class="personalized-recommendations" id="recommendations-box">
+                            <h4><i class="fa-solid fa-seedling text-green"></i> Recomendações Personalizadas:</h4>
+                            <ul id="recommendations-list">
+                                <!-- JavaScript will inject here -->
+                                <li>Insira seus dados para obter recomendações personalizadas para reduzir sua pegada de carbono.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 6: URBAN INDICATORS DASHBOARD -->
+        <section id="indicadores" class="indicadores-section section-padding section-dark-bg">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Painel de Indicadores Ambientais Urbanos</h2>
+                    <p class="section-subtitle">Monitore os dados da qualidade de vida e recursos em tempo real de nossa cidade inteligente.</p>
+                </div>
+
+                <!-- Simulation Control Panel -->
+                <div class="card simulation-control-card">
+                    <div class="simulation-title">
+                        <h4><i class="fa-solid fa-circle-nodes"></i> Simulação de Ação Urbanística</h4>
+                        <p>Simule a expansão de infraestrutura urbana sustentável para ver a estimativa de melhora nos índices de qualidade de vida:</p>
+                    </div>
+                    <div class="simulation-sliders-grid">
+                        <div class="slider-control-item">
+                            <div class="control-lbl-row">
+                                <span>Expansão de Ciclovias</span>
+                                <strong id="sim-val-bike">+0%</strong>
+                            </div>
+                            <input type="range" id="sim-slider-bike" min="0" max="100" value="0">
+                        </div>
+
+                        <div class="slider-control-item">
+                            <div class="control-lbl-row">
+                                <span>Plantio de Novas Áreas Verdes</span>
+                                <strong id="sim-val-trees">+0%</strong>
+                            </div>
+                            <input type="range" id="sim-slider-trees" min="0" max="100" value="0">
+                        </div>
+
+                        <div class="slider-control-item">
+                            <div class="control-lbl-row">
+                                <span>Coleta Seletiva Expandida</span>
+                                <strong id="sim-val-recycle">+0%</strong>
+                            </div>
+                            <input type="range" id="sim-slider-recycle" min="0" max="100" value="0">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="charts-grid">
+                    <!-- Chart 1: Air Quality (AQI) -->
+                    <div class="card chart-card">
+                        <div class="chart-header">
+                            <h4>Qualidade do Ar (Índice IQA)</h4>
+                            <span class="indicator-badge bg-green-badge" id="aqi-badge">Bom (45)</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-air-quality"></canvas>
+                        </div>
+                        <p class="chart-footer-desc">Valores menores indicam ar mais puro. Simule ciclovias e árvores para reduzir as emissões.</p>
+                    </div>
+
+                    <!-- Chart 2: Green Space coverage -->
+                    <div class="card chart-card">
+                        <div class="chart-header">
+                            <h4>Área Verde per Capita (m²/hab)</h4>
+                            <span class="indicator-badge bg-blue-badge" id="green-space-badge">12.5 m²</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-green-spaces"></canvas>
+                        </div>
+                        <p class="chart-footer-desc">Recomendação da OMS: mínimo de 9.0 m² de área verde urbana por habitante.</p>
+                    </div>
+
+                    <!-- Chart 3: Waste Management -->
+                    <div class="card chart-card">
+                        <div class="chart-header">
+                            <h4>Resíduos Direcionados à Reciclagem (%)</h4>
+                            <span class="indicator-badge bg-teal-badge" id="recycle-rate-badge">24%</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-waste-recycle-rate"></canvas>
+                        </div>
+                        <p class="chart-footer-desc">Porcentagem total do lixo recolhido na cidade que passa por triagem e reciclagem.</p>
+                    </div>
+
+                    <!-- Chart 4: Sustainable Transport Share -->
+                    <div class="card chart-card">
+                        <div class="chart-header">
+                            <h4>Uso de Modais Sustentáveis de Transporte</h4>
+                            <span class="indicator-badge bg-purple-badge" id="transport-share-badge">40% Verde</span>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="chart-transport-share"></canvas>
+                        </div>
+                        <p class="chart-footer-desc">Divisão dos trajetos de trânsito feitos de bicicleta, transporte público ou veículo elétrico.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 7: GAMIFICAÇÃO & DESAFIOS -->
+        <section id="gamificacao" class="gamification-section section-padding">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Sistema de Cidadão Eco-Responsável</h2>
+                    <p class="section-subtitle">Acumule pontos reportando irregularidades, concluindo desafios diários e conquiste medalhas sustentáveis.</p>
+                </div>
+
+                <div class="gamification-layout">
+                    <!-- Profile Dashboard Card -->
+                    <div class="card profile-dashboard-card">
+                        <div class="profile-header-main">
+                            <div class="avatar-large"><i class="fa-solid fa-user-astronaut"></i></div>
+                            <div class="profile-info-large">
+                                <h3>Cidadão Eco</h3>
+                                <p class="user-rank-title">Defensor da Biosfera</p>
+                                <span class="profile-level-badge">Nível <span id="profile-level-val">1</span></span>
+                            </div>
+                        </div>
+
+                        <div class="profile-progress-large">
+                            <div class="progress-labels">
+                                <span>XP Total: <strong id="profile-xp-total">20</strong> / 100 EXP</span>
+                                <span id="profile-xp-percent">20%</span>
+                            </div>
+                            <div class="progress-bar-bg-large">
+                                <div class="progress-bar-fill-large" id="profile-progress-fill" style="width: 20%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="profile-detailed-stats">
+                            <div class="detailed-stat-item">
+                                <div class="stat-icon-wrapper text-green"><i class="fa-solid fa-trophy"></i></div>
+                                <div>
+                                    <strong id="profile-points-val">100</strong>
+                                    <span>Pontos Acumulados</span>
+                                </div>
+                            </div>
+                            <div class="detailed-stat-item">
+                                <div class="stat-icon-wrapper text-blue"><i class="fa-solid fa-route"></i></div>
+                                <div>
+                                    <strong id="profile-badges-count">1</strong>
+                                    <span>Medalhas Conquistadas</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr>
+
+                        <div class="badges-showcase">
+                            <h4>Minha Coleção de Medalhas</h4>
+                            <div class="badges-grid-large" id="badges-grid-container">
+                                <!-- Badges injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Challenges and Leaderboard -->
+                    <div class="challenges-leaderboard-container">
+                        <!-- Active Challenges -->
+                        <div class="card challenges-card">
+                            <h3>Eco-Desafios Ativos</h3>
+                            <div class="challenges-list" id="challenges-list-container">
+                                <!-- Challenges injected via JS -->
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 8: EVENTOS COMUNITÁRIOS -->
+        <section id="eventos" class="eventos-section section-padding section-dark-bg">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Projetos e Eventos Comunitários</h2>
+                    <p class="section-subtitle">Coloque a mão na massa. Participe de mutirões de plantio, limpeza e reuniões participativas para decidir o rumo do bairro.</p>
+                </div>
+
+                <div class="events-grid" id="events-grid-container">
+                    <!-- Events will be dynamically injected by JavaScript -->
+                    <div class="loading-placeholder">
+                        <i class="fa-solid fa-spinner fa-spin"></i>
+                        Carregando agenda sustentável...
+                    </div>
+                </div>
+
+                <!-- Event Details Modal / Action confirmations -->
+                <div class="event-signup-banner card bg-green-gradient text-white mt-large">
+                    <div class="signup-banner-content">
+                        <h3>Quer propor um mutirão ecológico no seu bairro?</h3>
+                        <p>Seja o líder da mudança. Mobilize vizinhos, crie propostas e a plataforma ajudará na divulgação e no agendamento de autorizações públicas.</p>
+                    </div>
+                    <button class="btn btn-white" id="btn-propose-event"><i class="fa-solid fa-plus"></i> Propor Novo Evento (+60 EXP)</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EVENT CREATION FORM MODAL -->
+        <div class="video-modal" id="event-modal">
+            <div class="video-modal-content max-width-form">
+                <button class="video-modal-close" id="btn-close-event-modal"><i class="fa-solid fa-xmark"></i></button>
+                <h3>Propor Novo Evento Comunitário</h3>
+                <form id="propose-event-form" class="eco-form">
+                    <div class="form-group">
+                        <label for="event-title">Nome do Evento *</label>
+                        <input type="text" id="event-title" placeholder="Ex: Mutirão de Plantio no Parque Central" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-date">Data *</label>
+                            <input type="date" id="event-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-time">Horário *</label>
+                            <input type="time" id="event-time" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-location">Localização / Ponto de Encontro *</label>
+                        <input type="text" id="event-location" placeholder="Ex: Portão principal do Parque da Cidade" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-desc">Descrição e Instruções aos Voluntários *</label>
+                        <textarea id="event-desc" rows="4" placeholder="Ex: Traga luvas, protetor solar e garrafa de água. Vamos plantar mudas nativas da Mata Atlântica..." required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-calendar-check"></i> Cadastrar e Publicar Evento</button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer Area -->
+    <footer class="main-footer-area">
+        <div class="container footer-grid">
+            <div class="footer-col-about">
+                <a href="#" class="logo footer-logo">
+                    <div class="logo-icon"><i class="fa-solid fa-leaf"></i></div>
+                    <span>Cidade<span>Sustentável</span></span>
+                </a>
+                <p>Plataforma aberta de fomento e cocriação de cidades inclusivas, seguras e ecológicas, alinhada diretamente aos Objetivos de Desenvolvimento Sustentável das Nações Unidas (ODS 11).</p>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+
+            <div class="footer-col-links">
+                <h4>Mapa do Site</h4>
+                <ul>
+                    <li><a href="#inicio">Início / ODS 11</a></li>
+                    <li><a href="#mapa">Mapa Interativo</a></li>
+                    <li><a href="#denuncias">Denúncias Urbanas</a></li>
+                    <li><a href="#educacao">Educação Ambiental</a></li>
+                    <li><a href="#calculadora">Calculadora de CO₂</a></li>
+                    <li><a href="#indicadores">Painel de Indicadores</a></li>
+                    <li><a href="#eventos">Eventos Comunitários</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col-resources">
+                <h4>APIs & Tecnologias</h4>
+                <ul>
+                    <li><a href="https://leafletjs.com/" target="_blank" rel="noopener">Leaflet.js (Mapas)</a></li>
+                    <li><a href="https://www.chartjs.org/" target="_blank" rel="noopener">Chart.js (Gráficos)</a></li>
+                    <li><a href="https://openstreetmap.org/" target="_blank" rel="noopener">OpenStreetMap data</a></li>
+                    <li><a href="https://sdgs.un.org/goals/goal11" target="_blank" rel="noopener">ODS 11 ONU (Inglês)</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="container footer-bottom-flex">
+                <p>&copy; 2026 Cidade Sustentável. Projeto educacional e social sem fins lucrativos.</p>
+                <div class="footer-policy-links">
+                    <a href="#">Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Acessibilidade</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Leaflet.js JS library -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <!-- Chart.js library -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Confetti JS for gamification level ups -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <!-- Custom Script -->
+    <script type="module" src="/app.js"></script>
+</body>
+</html>
